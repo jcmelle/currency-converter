@@ -2,6 +2,8 @@
 
 A responsive currency converter that fetches reference exchange rates from the public Frankfurter API. No API key is needed.
 
+Live demo: https://currency-converter-gules-two.vercel.app
+
 ## Run it
 
 Start a local static server from this folder:
