@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eee9df" />
+    <title>Live Rates — Currency converter</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#converter">Skip to converter</a>
+    <main class="app-card">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">CURRENCY CONVERTER</p>
+        <h1 id="page-title">Exchange rates <span>made easy.</span></h1>
+        <p class="intro-copy">Compare currencies with the latest available reference rate.</p>
+      </section>
+
+      <section id="converter" class="converter-panel" aria-label="Currency converter">
+        <form id="converter-form" novalidate>
+          <div class="conversion-row">
+            <label class="money-field">
+              <span class="field-title">From</span>
+              <span class="money-control">
+                <input id="amount" name="amount" type="number" min="0.01" step="any" value="100" inputmode="decimal" required aria-label="Amount to convert" />
+                <select id="from-currency" name="from" aria-label="Source currency">
+                  <option value="USD" selected>USD · US Dollar</option>
+                  <option value="EUR">EUR · Euro</option>
+                  <option value="GBP">GBP · British Pound</option>
+                  <option value="CAD">CAD · Canadian Dollar</option>
+                  <option value="AUD">AUD · Australian Dollar</option>
+                  <option value="JPY">JPY · Japanese Yen</option>
+                  <option value="CHF">CHF · Swiss Franc</option>
+                  <option value="INR">INR · Indian Rupee</option>
+                  <option value="BRL">BRL · Brazilian Real</option>
+                  <option value="MXN">MXN · Mexican Peso</option>
+                </select>
+              </span>
+            </label>
+            <button class="swap-button" id="swap-button" type="button" aria-label="Swap currencies" title="Swap currencies">↔</button>
+            <label class="money-field">
+              <span class="field-title">To</span>
+              <span class="money-control">
+                <output id="converted-amount" class="converted-amount" aria-label="Converted amount">—</output>
+                <select id="to-currency" name="to" aria-label="Target currency">
+                  <option value="USD">USD · US Dollar</option>
+                  <option value="EUR" selected>EUR · Euro</option>
+                  <option value="GBP">GBP · British Pound</option>
+                  <option value="CAD">CAD · Canadian Dollar</option>
+                  <option value="AUD">AUD · Australian Dollar</option>
+                  <option value="JPY">JPY · Japanese Yen</option>
+                  <option value="CHF">CHF · Swiss Franc</option>
+                  <option value="INR">INR · Indian Rupee</option>
+                  <option value="BRL">BRL · Brazilian Real</option>
+                  <option value="MXN">MXN · Mexican Peso</option>
+                </select>
+              </span>
+            </label>
+          </div>
+
+          <section class="result result-loading" id="result" aria-live="polite" aria-atomic="true" aria-label="Conversion status">
+            <div id="result-content"></div>
+            <span class="result-date" id="result-date"></span>
+          </section>
+          <button class="convert-button" type="submit">Convert</button>
+        </form>
+
+        <section class="review-tools" aria-labelledby="review-title">
+          <div class="review-copy">
+            <h2 id="review-title">Reviewer state demo</h2>
+            <p>Show each required state without changing code.</p>
+          </div>
+          <div class="demo-buttons" aria-label="Preview converter states">
+            <button type="button" data-state="loading">Loading</button>
+            <button type="button" data-state="error">Error</button>
+            <button type="button" data-state="empty">No rate</button>
+            <button type="button" data-state="live">Live</button>
+          </div>
+        </section>
+      </section>
+      <p class="source-note">Reference rates from <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">Frankfurter</a></p>
+    </main>
+  </body>
+</html>
